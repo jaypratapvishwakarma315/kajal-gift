@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Gift For Kajal ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ min-height:100vh;
+ background:radial-gradient(circle at top,#64234f,#180b27 70%);
+ color:white;font-family:Arial,sans-serif;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;overflow:hidden;padding:20px
+}
+.container{max-width:420px;width:100%;z-index:2}
+h1{color:#ff9bcf;margin-bottom:20px}
+.gift{font-size:110px;cursor:pointer;
+ animation:float 2s infinite ease-in-out;
+ filter:drop-shadow(0 0 20px #ff4eae)}
+@keyframes float{50%{transform:translateY(-15px) rotate(5deg)}}
+button{
+ background:linear-gradient(45deg,#ff267f,#a32bff);
+ color:white;border:0;padding:14px 25px;
+ border-radius:30px;font-size:17px;
+ margin-top:22px;cursor:pointer;
+ box-shadow:0 0 20px #ff4eae
+}
+#message{display:none;animation:show 1.5s ease}
+@keyframes show{from{opacity:0;transform:scale(.7)}
+to{opacity:1;transform:scale(1)}}
+.heart{position:fixed;bottom:-30px;
+ animation:rise 5s linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+p{line-height:1.8;color:#ffe0f0;margin-top:15px}
+.small{font-size:13px;color:#ffbadb;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+ <div id="intro">
+  <h1>A Special Gift For You ❤️</h1>
+  <p>Kajal, tumhare liye ek chhota sa surprise hai...</p>
+  <div class="gift" onclick="openGift()">🎁</div>
+  <button onclick="openGift()">Open Your Gift 💝</button>
+  <p class="small">Tap the gift to open ✨</p>
+ </div>
+
+ <div id="message">
+  <h1>Dear Kajal ❤️</h1>
+  <div style="font-size:65px">💖🫶💖</div>
+  <h2 style="color:#ffacd4">Ek chhoti si baat...</h2>
+  <p>
+  Pata nahi tumse baat hue kitna waqt ho gaya,
+  lekin kuch log aur kuch yaadein kabhi bhulaye nahi jaate.
+  <br><br>
+  Koi shikayat nahi hai tumse...
+  Bas kabhi mann kare toh phir se baat kar lena.
+  <br><br>
+  Tumhara ek message achha lagega. ❤️
+  </p>
+  <h2 style="margin-top:25px;color:#ffacd4">Take Care Kajal 🫶</h2>
+  <p class="small">From: Jaypratap 👑</p>
+ </div>
+</div>
+
+<script>
+function openGift(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("message").style.display="block";
+ for(let i=0;i<35;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=["❤️","💖","💕","✨"][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDelay=Math.random()*3+"s";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+ }
+}
+</script>
+</body>
+</html>
+
