@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kajal 3D Love Gift ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at top,#852253,#170923 75%);
+ color:white;font-family:Arial,sans-serif;
+ text-align:center;overflow-x:hidden;
+}
+.card{
+ width:100%;max-width:430px;padding:28px 20px;
+ border-radius:28px;background:#ffffff18;
+ border:1px solid #ffffff45;
+ box-shadow:0 0 40px #ff3e9c55;
+ position:relative;z-index:2;
+}
+h1{color:#ffb6d8;text-shadow:0 0 15px #ff4caa}
+p{line-height:1.9;color:#ffe0ed}
+input{
+ width:85%;padding:14px;border-radius:25px;
+ border:2px solid #ff9bc9;text-align:center;
+ font-size:18px;outline:none;
+}
+button{
+ border:0;border-radius:30px;padding:14px 25px;
+ background:linear-gradient(90deg,#ff398e,#9f38df);
+ color:white;font-size:16px;margin-top:15px;
+ box-shadow:0 0 20px #ff4ca7;cursor:pointer;
+}
+#error{color:#ff9da9;display:none}
+#intro,#letter{display:none}
+#lock{display:block}
+.scene{
+ height:220px;display:flex;justify-content:center;
+ align-items:center;perspective:900px;margin:15px 0;
+}
+.gift{
+ position:relative;width:140px;height:115px;
+ animation:float 2.5s infinite ease-in-out;
+}
+.base{
+ position:absolute;bottom:0;width:140px;height:90px;
+ background:linear-gradient(120deg,#ff55a4,#a10e65);
+ border:2px solid #ffd0e5;border-radius:6px;
+ box-shadow:0 15px 35px #ff268866;
+}
+.base:before{
+ content:"";position:absolute;left:55px;
+ width:26px;height:100%;background:#ffdf83;
+}
+.lid{
+ position:absolute;top:10px;left:-9px;
+ width:158px;height:30px;
+ background:linear-gradient(120deg,#ff8bc2,#d51b78);
+ border:2px solid #ffd0e5;border-radius:5px;
+ transform-origin:left bottom;transition:1s;z-index:2;
+}
+.lid:before{
+ content:"";position:absolute;left:63px;
+ width:26px;height:100%;background:#ffdf83;
+}
+.bow{
+ position:absolute;top:-20px;left:54px;
+ font-size:40px;z-index:3;transition:1s;
+}
+.open .lid{transform:translateY(-85px) rotate(-30deg)}
+.open .bow{transform:translateY(-85px) rotate(25deg)}
+@keyframes float{
+ 50%{transform:translateY(-14px) rotateY(8deg)}
+}
+#letter{animation:show 1.3s ease}
+@keyframes show{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.rose{font-size:35px;margin:15px}
+.signature{color:#ffadd7;margin-top:20px;font-size:19px}
+.heart{
+ position:fixed;bottom:-40px;z-index:5;
+ animation:rise 5s linear forwards;pointer-events:none;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div id="lock">
+ <div style="font-size:55px">🔐</div>
+ <h1>Secret Love Lock ❤️</h1>
+ <p>Ye special gift sirf Kajal ke liye hai.</p>
+ <input id="password" type="password"
+ placeholder="Enter Secret Password">
+ <br>
+ <button onclick="unlock()">Unlock My Gift 🔑</button>
+ <p id="error">Wrong Password! Dobara try karo ❤️</p>
+ <p>Made with love by Jaypratap 👑</p>
+</div>
+
+<div id="intro">
+ <p>✦ A LITTLE SURPRISE ✦</p>
+ <h1>For Kajal ❤️</h1>
+ <p>Ek chhota sa surprise tumhare liye...</p>
+ <div class="scene">
+  <div class="gift" id="gift">
+   <div class="lid"></div>
+   <div class="bow">🎀</div>
+   <div class="base"></div>
+  </div>
+ </div>
+ <button onclick="openGift()">Open Your Gift 🎁</button>
+ <p>Made with care by Jaypratap 👑</p>
+</div>
+
+<div id="letter">
+ <p>✦ A SPECIAL MESSAGE ✦</p>
+ <h1>❤️ मेरी प्यारी Kajal ❤️</h1>
+ <div class="rose">🌹💗🌹</div>
+ <p>
+ तुम मेरी जिंदगी का वो खूबसूरत एहसास हो,
+ जिसे शब्दों में बयां करना मुश्किल है।
+ तुम्हारी मुस्कान मेरे चेहरे पर खुशी ले आती है।
+ तुम्हारी खुशी मेरे लिए बहुत मायने रखती है।
+ <br><br>
+ मैं बस इतना चाहता हूँ कि तुम्हारे चेहरे पर
+ हमेशा मुस्कान रहे। हमारी हर याद खूबसूरत बने
+ और हमारा रिश्ता हमेशा प्यार और विश्वास से
+ भरा रहे। ❤️
+ <br><br>
+ तुम खास हो, बहुत खास! 🌹
+ <br><br>
+ 🎁 हमेशा खुश रहना, Kajal! ❤️
+ </p>
+ <div class="rose">💖✨💖</div>
+ <h2 style="color:#ffafd5">Take Care Kajal</h2>
+ <div class="signature">From: Jaypratap 👑</div>
+</div>
+
+</div>
+
+<script>
+function unlock(){
+ const pass=document.getElementById("password").value;
+ if(pass==="Kajal143"){
+  document.getElementById("lock").style.display="none";
+  document.getElementById("intro").style.display="block";
+ }else{
+  document.getElementById("error").style.display="block";
+ }
+}
+document.getElementById("password").addEventListener("keydown",function(e){
+ if(e.key==="Enter")unlock();
+});
+function openGift(){
+ const gift=document.getElementById("gift");
+ gift.classList.add("open");
+ setTimeout(()=>{
+  document.getElementById("intro").style.display="none";
+  document.getElementById("letter").style.display="block";
+  rain();
+ },900);
+}
+function rain(){
+ for(let i=0;i<45;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.textContent=["❤️","💕","🌹","💖","✨"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDelay=Math.random()*2+"s";
+  h.style.fontSize=(18+Math.random()*22)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+ }
+}
+</script>
+</body>
+</html>
+
+
